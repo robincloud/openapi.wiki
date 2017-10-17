@@ -42,7 +42,7 @@
 
 ## 요구/요건 사항(Requirements): 
 
-1. ### 소스:
+1. ### 소스 (Source):
 
     1. 언어 스펙
         - NodeJS 기반 javascript 으로 작성.
@@ -59,7 +59,8 @@
     1. License
         - MIT, Apache 2.0 등으로 구성
 
-1. ### 서버:
+
+1. ### 서버 (Server):
 
     1. 서버 스펙
         - Node + Express 서버 기반. 
@@ -73,7 +74,8 @@
         - 개발용: local dynamodb (+ guide to install)
         - 운영용: access 키로 연결하며, 별도의 직접 연결 방법 없음.
 
-1. 문서:
+
+1. ### 문서 (Document):
 
     1. API 마다, swagger 기반 스펙문서 작성(json) 파일.
         - 참고: [Swagger and NodeJS](http://mherman.org/blog/2016/05/26/swagger-and-nodejs/#.WeRR4BOCxE5)
@@ -82,7 +84,8 @@
         - 위키: [wiki](https://github.com/robincloud/openapi/wiki)
         - [README](https://github.com/robincloud/openapi/blob/master/README.md)
 
-1. 인증:
+
+1. ### 인증 (Authentication):
 
     1. API 호출을 위해서는 인증키(Access-Key)가 필요함
     1. JWT 인증 방식을 지원함. (header + payload + checksum)
@@ -101,7 +104,7 @@
         - [API Key] 와 [만료일]을 화면에 표시해 줌.
 
 
-1. 성능:
+1. ### 성능 (Performance):
 
     1. 비교 상품군 (items 테이블).
         - items 테이블의 데이터 개수 : 100만개 이상.
@@ -132,7 +135,7 @@
         - 샘플 데이터를 동시 요청시 전체 응답 시간이 최대 10초.
 
 
-1. 샘플:
+1. ### 샘플 (Sample):
 
     1. 라즈베리파이용 샘플 github 등록
         - ~/microbot  등록
@@ -172,7 +175,7 @@
 
         - 1개의 Task 에 대해서 최대 5초내에 처리를 완료.
 
-1. 분석:
+1. ### 분석 (Analysis):
 
     1. ML 엔진을 활용한 카테고리 추천
          - 상품 이미지 기반 카테고리 분석 
