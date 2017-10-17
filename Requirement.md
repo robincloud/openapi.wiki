@@ -1,5 +1,7 @@
 # <Robin> OpenAPI 요구 사항
 
+
+
 ## 서비스 활용 (Needs):
 
 [원프라이스](http://www.oneprice.co.kr)에서 온라인 최적가 판단을 위한 데이터 수집을 포함한 빅데이터 활용 필요성.
