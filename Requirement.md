@@ -42,7 +42,7 @@
 
 ## 요구/요건 사항(Requirements): 
 
-1. 소스:
+1. ### 소스:
 
     1. 언어 스펙
         - NodeJS 기반 javascript 으로 작성.
@@ -59,7 +59,7 @@
     1. License
         - MIT, Apache 2.0 등으로 구성
 
-1. 서버:
+1. ### 서버:
 
     1. 서버 스펙
         - Node + Express 서버 기반. 
