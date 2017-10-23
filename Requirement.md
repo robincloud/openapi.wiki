@@ -148,28 +148,68 @@
 
         Request: `http://<server-address>/tasks?agent=<agent>&size=<size>`
 
-        Reponse: `
-        [{
-            id: ‘task - id’,
-            jid: ‘job id’,
-            type: ‘job type’
-        },...]
-        `
+        Reponse: 
+        ```json
+        [
+            {
+                "id": "nv_5639964597",                   // task-id from server.
+                "mid": "5639964597",                     // target mid of nshop.
+            },
+            {
+                "id": "nv_8621530988",                   // task-id from server.
+                "mid": "8621530988",                     // target mid of nshop.
+            },
+            ...
+        ]
+        
+        ```
 
         - 크롤링 완료할 경우 POST 전달함..
 
-        Request Body: `
+        Request Body: 
+        ```json
         {
-            id: ‘task - id from request’,
-            jid: ‘job id from request’,
-            type: ‘job type’,
-            name : ‘item - name‘,
-            price : ‘price’,
-            delivery : ‘delivery’,
-            invalid : ‘invalid type’,
-            malls : []
+            /* server info */
+            "id": "nv_5639964597",                   // any id from server.
+            "mid": "5639964597",                     // target mid of nshop.
+
+            /* client crawling response */
+            "data": [
+                {
+                    "cat": "봉지라면",                         // category name (delimiter '>')
+                    "item_name": "농심 신라면 120g",            // item name
+                    "option_name": "1개",                    // option name 
+                    "pkey": 20041523,                        // option id (or key)
+                    "count": 1328,                           // max search count
+                    "nodes": [                               // list of malls found.
+                        {
+                            "id": "11900885999",
+                            "name": "농심 신라면 120g / 라면 모음전",
+                            "mall": "푸드온라인몰",
+                            "price": 10,
+                            "delivery": 2500,
+                            "npay": 0,
+                        },
+                        {
+                            "id": "11532092155",
+                            "name": "농심 신라면 120g",
+                            "mall": "구르미",
+                            "price": 10,
+                            "delivery": 2500,
+                            "npay": 0,
+                        },
+                        ... ,
+                    ],
+                    "meta": {                               // additional meta information.
+                        "cat": "식품>가공식품>라면>봉지라면",
+                        "thumbnail": "http://shopping.phinf.naver.net/main_5639964/5639964597.20170602120039.jpg?type=f300",
+                        ... ,
+                    }
+                },
+                ... ,
+            ]
         }
-        `
+        ```
         
         Response Body: 200 - ok.
 
