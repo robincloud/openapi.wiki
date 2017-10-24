@@ -112,17 +112,17 @@
 
         예: 백산수 2L 6개들이 1박스, 상품ID: 10010, MID: 6725779727, 옵션키: 20041751 일 경우
         
-        ```json
+        ```js
         {
-            "id": "op_10010",
-            "name": "신라면 1박스",
-            "refId": "nv_6725779727_20041751"
+            "id": "op_10010",                     // Primary Key (Unique)
+            "name": "신라면 1박스",                  // 상품 이름
+            "refId": "nv_6725779727_20041751"     // 참조할 id
         }
         {
-            "id": "nv_6725779727_20041751",
-            "name": "백산수 2L",
-            "option": "6개",
-            "list": [8912, 8913, 8914]
+            "id": "nv_6725779727_20041751",       // 네이버 고유 mid
+            "name": "백산수 2L",                    // 상품 이름
+            "option": "6개",                       // 상품 옵션 이름
+            "list": [8912, 8913, 8914]            // malls의 id
         }
         ```        
 
@@ -134,7 +134,7 @@
         - 샘플 데이터를 동시 요청시 전체 응답 시간이 최대 10초.
 
 
-1. ### 수집 (Correction) - 마이크로봇용 API: 
+1. ### 수집 (Collection) - 마이크로봇용 API: 
 
     1. 라즈베리파이용 샘플 github 등록
         - ~/microbot  등록
@@ -150,8 +150,8 @@
         
         `http://<server-address>/tasks?agent=<agent>&size=<size>`
 
-        Reponse: 
-        ```json
+        Reponse: application/json
+        ```js
         [
             {
                 "id": "nv_5639964597",                   // task-id from server.
@@ -160,16 +160,15 @@
             {
                 "id": "nv_8621530988",                   // task-id from server.
                 "mid": "8621530988",                     // target mid of nshop.
-            },
-            ...
+            }
         ]
         
         ```
 
         - 크롤링 완료할 경우 POST 전달함..
 
-        Request Body: 
-        ```json
+        Request Body: application/json
+        ```js
         {
             /* server info */
             "id": "nv_5639964597",                   // any id from server.
