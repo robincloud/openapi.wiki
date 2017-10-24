@@ -25,7 +25,7 @@
 - 문서: API 공개 문서화 지원 (swagger).
 - 인증: API 인증을 표준 스펙에 지원함 (이메일인증 -> 인증키 -> jwt).
 - 성능: 대용량 데이터 업데이트를 지원함 (jwt 인증 + NoSQL).
-- 샘플: 수집기의 표준 프로토콜 정의 및 예제 지원(예: 라즈베리파이)
+- 수집: 수집기의 표준 프로토콜 정의 및 예제 지원(예: 라즈베리파이)
 - 분석: ML 엔진을 통하여, 상품 정보를 분석함.
 
 ### 참여자(Members):
@@ -70,7 +70,7 @@
         - 도메인: https://robin-api.oneprice.co.kr
         - echo 테스트 지원 (~/echo ).
 
-    1. 데이터베이스는 NoSQL 기반으로 DynamoDB 기준으로 작성
+    1. 데이터베이스는 NoSQL 기반의 DynamoDB 기준으로 작성
         - 개발용: local dynamodb (+ guide to install)
         - 운영용: access 키로 연결하며, 별도의 직접 연결 방법 없음.
 
@@ -104,7 +104,7 @@
         - [API Key] 와 [만료일]을 화면에 표시해 줌.
 
 
-1. ### 성능 (Performance):
+1. ### 성능 (Performance) - NoSQL 데이터베이스:
 
     1. 비교 상품군 (items 테이블).
         - items 테이블의 데이터 개수 : 100만개 이상.
@@ -114,16 +114,15 @@
         
         ```json
         {
-            id: "op_10010",
-            name: "신라면 1박스",	// 상품 이름
-            ....
-            refId: "nv_6725779727_20041751"	// 참조되는 items.ID 저장.
+            "id": "op_10010",
+            "name": "신라면 1박스",
+            "refId": "nv_6725779727_20041751"
         }
         {
-            id: "nv_6725779727_20041751",
-            name: "백산수 2L",
-            option: "6개",
-            list: [8912, 8913, 8914, ...]	// malls의 ID 리스트.
+            "id": "nv_6725779727_20041751",
+            "name": "백산수 2L",
+            "option": "6개",
+            "list": [8912, 8913, 8914]
         }
         ```        
 
@@ -135,18 +134,21 @@
         - 샘플 데이터를 동시 요청시 전체 응답 시간이 최대 10초.
 
 
-1. ### 샘플 (Sample):
+1. ### 수집 (Correction) - 마이크로봇용 API: 
 
     1. 라즈베리파이용 샘플 github 등록
         - ~/microbot  등록
 
     1. 설치 환경 및 순서가 readme.md 에 기술됨.
 
-    1. 크롤링 예제 
-        - 네이버 가격 비교 상품 예제.
+    1. 크롤링 노드의 서비스 프로토콜 
+        - 네이버 가격 비교 상품 예제. (자세한 내용은 api spec 문서 참고)
+
         - Http JSON기반 Task GET 요청
 
-        Request: `http://<server-address>/tasks?agent=<agent>&size=<size>`
+        Request:
+        
+        `http://<server-address>/tasks?agent=<agent>&size=<size>`
 
         Reponse: 
         ```json
@@ -211,21 +213,21 @@
         }
         ```
         
-        Response Body: 200 - ok.
+        Response Body: `HTTP_STATUS: 200` - ok.
 
         - 1개의 Task 에 대해서 최대 5초내에 처리를 완료.
 
-1. ### 분석 (Analysis):
+1. ### 분석 (Analysis) - vector:
 
     1. ML 엔진을 활용한 카테고리 추천
-         - 상품 이미지 기반 카테고리 분석 
+        - 상품 이미지 기반 카테고리 분석 
             - tensor-flow, cnn 활용한 300만건 데이터 학습
 
-         - 상품 이미지 + 상품명 활용한 카테고리 분석.
+        - 상품 이미지 + 상품명 활용한 카테고리 분석.
         - 상품 이미지 + 상품명 + 제조사 + 브랜드 활용한 카테고리 분석.
 
     1. ML 엔진을 이용한 상품 유사도 벡터 생성
-        - word2vec 활용한 prod2vec 발전.
+        - 상품 정보를 10차원 벡터 값으로 저장 (향후 word2vec 활용한 prod2vec 발전.)
 
     ![상품 이미지 학습결과 그래프](2017-10-17-17-41-00.png)
 
