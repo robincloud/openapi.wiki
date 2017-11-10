@@ -200,6 +200,7 @@
                     "option_name": "1개",                    // option name 
                     "pkey": 20041523,                        // option id (or key)
                     "count": 1328,                           // max search count
+                    "is_invalid": 1                          // whether the item is invalid
                     "nodes": [                               // list of malls found.
                         {
                             "id": "11900885999",
