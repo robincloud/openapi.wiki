@@ -71,7 +71,7 @@
         - echo 테스트 지원 (~/echo ).
 
     1. 데이터베이스는 NoSQL 기반의 DynamoDB 기준으로 작성
-        - 개발용: local dynamodb (+ guide to install)
+        - 개발용: Local DynamoDB ([Guide to install](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html))
         - 운영용: access 키로 연결하며, 별도의 직접 연결 방법 없음.
 
 
