@@ -88,7 +88,6 @@
 1. ### 인증 (Authentication):
 
     1. 인증 방식
-        - 사용자 인증이 필요한 API 호출 시 유효한 인증키가 전달되었을 때만 동작하도록 제한함.
         - [JWT(JSON Web Tokens)](https://jwt.io/) 인증 방식을 사용한다.
 
     1. 인증키 발급 방법
@@ -106,6 +105,7 @@
         - 아래 두 가지 방법을 지원한다.
             - HTTP header 사용 시 'x-access-header' 헤더 필드에 인증키 값을 설정
             - HTTP query 사용 시 access_header=<인증키> 형태로 인증키 값을 설정
+        - 사용자 인증이 필요한 API 호출 시 유효한 인증키가 전달되지 않은 경우 401 Unauthorized 에러를 반환한다.
 
 
 1. ### 성능 (Performance) - NoSQL 데이터베이스:
