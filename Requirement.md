@@ -88,20 +88,25 @@
 1. ### 인증 (Authentication):
 
     1. API 호출을 위해서는 인증키(Access-Key)가 필요함
+
     1. JWT 인증 방식을 지원함. (header + payload + checksum)
         - [JWT](https://jwt.io/) 기반의 인증키를 http header에 실어서 보내줌.
 
-    1. 인증키는 [인증키발급]을 통해서 발급 가능함
+    1. 인증키 발급 방법
+        - 인증키는 [RobinCloud Open API 메인 페이지](https://robin-api.oneprice.co.kr/)를 통해 발급한다.
+        - [RobinCloud Open API 메인 페이지](https://robin-api.oneprice.co.kr/)에서 이메일 주소 입력 후 Submit 시 인증키를 발급하여 해당 이메일로 전달한다.
+        - Lightweight 한 사용을 위해 이메일 주소 입력 만으로 인증키를 발급 받도록 한다.
 
-        - [인증키발급] 시나리오.
-        - [인증키발급] 요청: 입력값: email
-            - 최초: email 을 디비에 저장. (이메일, 생성일)
-            - 재요청: [재발급진행] 여부를 확인하고, 재 발급시 새로운 키 생성후 - 이메일로 전송.
-        - 이메일으로 Verification 링크 보냄
-        - Verification 링크 클릭해서 들어오면
-            - 처음발급: [API Key] 생성하고 디비에 저장 (이메일, 생성일, 만료일)
-            - 기발급: 기존의 [API Key] 정보 읽어옴.
-        - [API Key] 와 [만료일]을 화면에 표시해 줌.
+    1. 인증키 제한 사항
+        - 유효하지 않은 이메일 주소 입력 시 발급이 거부 되어야 한다.
+        - 인증키는 최장 30일 간 사용이 가능하며 이 후 만료된다.
+        - 인증키는 무제한 재발급이 가능하다. 다만 재발급 된 인증키는 과거에 발급 되었던 인증키와 다른 값을 가져야 한다.
+
+    1. 인증키의 사용
+        - 발급받은 인증키는 사용자 인증이 필요한 API 호출 시 HTTP request에 실어 전달되어야 한다.
+        - 아래 두 가지 방법을 지원한다.
+            - HTTP header 사용 시 'x-access-header' 헤더 필드에 인증키 값을 설정
+            - HTTP query 사용 시 access_header=<인증키> 형태로 인증키 값을 설정
 
 
 1. ### 성능 (Performance) - NoSQL 데이터베이스:
