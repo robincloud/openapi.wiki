@@ -87,15 +87,14 @@
 
 1. ### 인증 (Authentication):
 
-    1. API 호출을 위해서는 인증키(Access-Key)가 필요함
-
-    1. JWT 인증 방식을 지원함. (header + payload + checksum)
-        - [JWT](https://jwt.io/) 기반의 인증키를 http header에 실어서 보내줌.
+    1. 인증 방식
+        - 사용자 인증이 필요한 API 호출 시 유효한 인증키가 전달되었을 때만 동작하도록 제한함.
+        - [JWT(JSON Web Tokens)](https://jwt.io/) 인증 방식을 사용한다.
 
     1. 인증키 발급 방법
         - 인증키는 [RobinCloud Open API 메인 페이지](https://robin-api.oneprice.co.kr/)를 통해 발급한다.
         - [RobinCloud Open API 메인 페이지](https://robin-api.oneprice.co.kr/)에서 이메일 주소 입력 후 Submit 시 인증키를 발급하여 해당 이메일로 전달한다.
-        - Lightweight 한 사용을 위해 이메일 주소 입력 만으로 인증키를 발급 받도록 한다.
+        - 인증 절차를 간소화 하기 위해 초기 구현은 이메일 주소 입력 만으로 키를 발급 받도록 한다.
 
     1. 인증키 제한 사항
         - 유효하지 않은 이메일 주소 입력 시 발급이 거부 되어야 한다.
